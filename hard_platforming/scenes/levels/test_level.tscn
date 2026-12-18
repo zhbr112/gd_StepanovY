@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/background.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/items/ground_platform.tscn" id="3_platform"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slime.tscn" id="5_slime"]
+[ext_resource type="PackedScene" path="res://scenes/items/fruit.tscn" id="6_fruit"]
+[ext_resource type="Texture2D" path="res://assets/items/Melon.png" id="8_fruit"]
+[ext_resource type="Texture2D" path="res://assets/items/kiwi.png" id="9_fruit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(16, 648)
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(2.25, 2.53125)
+texture = ExtResource("2_bg")
+
+[node name="Floor" parent="." instance=ExtResource("3_platform")]
+position = Vector2(576, 590)
+width = 1152.0
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-8, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1160, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Platform1" parent="." instance=ExtResource("3_platform")]
+position = Vector2(390, 440)
+width = 160.0
+
+[node name="Platform2" parent="." instance=ExtResource("3_platform")]
+position = Vector2(640, 340)
+width = 140.0
+
+[node name="Platform3" parent="." instance=ExtResource("3_platform")]
+position = Vector2(890, 420)
+width = 170.0
+
+[node name="Slime" parent="." instance=ExtResource("5_slime")]
+position = Vector2(500, 590)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(110, 470)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Fruit1" parent="Collectibles" instance=ExtResource("6_fruit")]
+position = Vector2(390, 380)
+
+[node name="Fruit2" parent="Collectibles" instance=ExtResource("6_fruit")]
+position = Vector2(640, 280)
+sheet = ExtResource("8_fruit")
+
+[node name="Fruit3" parent="Collectibles" instance=ExtResource("6_fruit")]
+position = Vector2(890, 360)
+sheet = ExtResource("9_fruit")
